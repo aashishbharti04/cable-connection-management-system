@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+<section class="hero-gradient -mx-4 rounded-3xl px-6 py-16 sm:-mx-6 sm:px-10 lg:px-16">
+  <div class="mx-auto max-w-3xl text-center fade-up">
+    <span class="badge badge-brand">{{ icon("bolt", 14) }} Open-source · MIT licensed</span>
+    <h1 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
+      Run your cable network on a <span class="gradient-text">modern dashboard</span>
+    </h1>
+    <p class="text-muted mx-auto mt-5 max-w-xl text-lg">
+      {{ app_name }} brings customers, maintenance plans, suggestions and live analytics
+      into one secure, responsive workspace — light or dark, on any device.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a href="/register" class="btn btn-primary">Get started free {{ icon("arrow-right", 18) }}</a>
+      <a href="/login" class="btn btn-ghost">Sign in</a>
+    </div>
+  </div>
+</section>
+
+<section class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {% set features = [
+    ("users", "Customer profiles", "Capture codes, contacts, addresses and tenure with validation that prevents bad data."),
+    ("wrench", "Maintenance & ratings", "Log service fees and customer ratings, then track service quality over time."),
+    ("chat", "Suggestions inbox", "Collect and review customer feedback so nothing gets lost."),
+    ("chart", "Live analytics", "KPIs, customers-by-year and rating distributions, computed on the fly."),
+    ("shield", "Secure by default", "Hashed passwords, signed sessions, CSRF protection and parameterised queries."),
+    ("bolt", "Fast & responsive", "Server-rendered, accessible and snappy — from mobile to widescreen."),
+  ] %}
+  {% for ic, title, text in features %}
+  <article class="card card-pad fade-up-2">
+    <span class="stat-icon">{{ icon(ic, 22) }}</span>
+    <h3 class="mt-4 text-lg font-bold">{{ title }}</h3>
+    <p class="text-muted mt-1.5 text-sm">{{ text }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="card card-pad mt-12 flex flex-col items-center gap-4 text-center fade-up-3 sm:flex-row sm:justify-between sm:text-left">
+  <div>
+    <h2 class="section-title">Ready in under a minute</h2>
+    <p class="text-muted mt-1">Create an account and start managing connections right away.</p>
+  </div>
+  <a href="/register" class="btn btn-primary">Create your account {{ icon("arrow-right", 18) }}</a>
+</section>
+{% endblock %}

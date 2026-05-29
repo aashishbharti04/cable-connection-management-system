@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/macros.html" import error_alert %}
+
+{% block content %}
+<div class="container-narrow fade-up">
+  <div class="card card-pad">
+    <div class="text-center">
+      <span class="state-icon mx-auto" style="color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent);">{{ icon("trash", 26) }}</span>
+      <h1 class="mt-4 text-2xl font-extrabold tracking-tight">Delete account</h1>
+      <p class="text-muted mt-1 text-sm">This permanently removes your account. This action cannot be undone.</p>
+    </div>
+
+    <div class="mt-5">{{ error_alert(error) }}</div>
+
+    <form method="post" action="/account/delete" class="mt-4 flex flex-col gap-4"
+          data-confirm="Permanently delete your account? This cannot be undone." novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <div class="field">
+        <label class="label" for="password">Confirm your password</label>
+        <input class="input" id="password" name="password" type="password"
+               required autocomplete="current-password" autofocus />
+      </div>
+      <div class="flex flex-col gap-2 sm:flex-row-reverse">
+        <button class="btn btn-danger sm:flex-1" type="submit">
+          <span class="spinner"></span><span class="btn-label">Delete my account</span>
+        </button>
+        <a href="/dashboard" class="btn btn-ghost sm:flex-1">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

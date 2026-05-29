@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/macros.html" import search_bar, error_alert %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-3 fade-up">
+  <div>
+    <p class="eyebrow">Service</p>
+    <h1 class="section-title">Maintenance</h1>
+    <p class="text-muted mt-1">Record service fees and customer ratings.</p>
+  </div>
+</div>
+
+<div class="mt-6 grid gap-5 lg:grid-cols-[360px_1fr] fade-up-2">
+  <section class="card card-pad self-start">
+    <h2 class="text-lg font-bold">Add record</h2>
+    <div class="mt-4">{{ error_alert(error) }}</div>
+    <form method="post" action="/maintenance" class="mt-2 flex flex-col gap-4" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <div class="field">
+        <label class="label" for="code">Record code</label>
+        <input class="input" id="code" name="code" type="number" min="1" required
+               value="{{ form.code if form else '' }}" placeholder="e.g. 2001" />
+      </div>
+      <div class="field">
+        <label class="label" for="name">Customer / plan name</label>
+        <input class="input" id="name" name="name" required maxlength="60"
+               value="{{ form.name if form else '' }}" placeholder="e.g. Premium HD" />
+      </div>
+      <div class="field">
+        <label class="label" for="fees">Fees (₹)</label>
+        <input class="input" id="fees" name="fees" type="number" min="0" required
+               value="{{ form.fees if form else '' }}" placeholder="e.g. 350" />
+      </div>
+      <div class="field">
+        <label class="label" for="rating">Rating (0–10)</label>
+        <input class="input" id="rating" name="rating" type="number" step="0.1" min="0" max="10" required
+               value="{{ form.rating if form else '' }}" placeholder="e.g. 8.5" />
+      </div>
+      <button class="btn btn-primary" type="submit">
+        <span class="spinner"></span>{{ icon("plus", 16) }}<span class="btn-label">Add record</span>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="flex flex-col gap-3 border-b border-[var(--border)] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="text-lg font-bold">All records</h2>
+      {{ search_bar("/maintenance", "#maintenance-table", q, "Search name or code…") }}
+    </div>
+    <div id="maintenance-table">
+      {% include "maintenance/_table.html" %}
+    </div>
+  </section>
+</div>
+{% endblock %}

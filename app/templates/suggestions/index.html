@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/macros.html" import search_bar, error_alert %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-3 fade-up">
+  <div>
+    <p class="eyebrow">Feedback</p>
+    <h1 class="section-title">Suggestions</h1>
+    <p class="text-muted mt-1">Collect and review customer feedback.</p>
+  </div>
+</div>
+
+<div class="mt-6 grid gap-5 lg:grid-cols-[360px_1fr] fade-up-2">
+  <section class="card card-pad self-start">
+    <h2 class="text-lg font-bold">Add suggestion</h2>
+    <div class="mt-4">{{ error_alert(error) }}</div>
+    <form method="post" action="/suggestions" class="mt-2 flex flex-col gap-4" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <div class="field">
+        <label class="label" for="code">Suggestion code</label>
+        <input class="input" id="code" name="code" type="number" min="1" required
+               value="{{ form.code if form else '' }}" placeholder="e.g. 3001" />
+      </div>
+      <div class="field">
+        <label class="label" for="name">Name</label>
+        <input class="input" id="name" name="name" required maxlength="60"
+               value="{{ form.name if form else '' }}" placeholder="e.g. Ravi Kumar" />
+      </div>
+      <div class="field">
+        <label class="label" for="message">Suggestion</label>
+        <textarea class="textarea" id="message" name="message" required maxlength="500"
+                  placeholder="What can we do better?">{{ form.message if form else '' }}</textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">
+        <span class="spinner"></span>{{ icon("plus", 16) }}<span class="btn-label">Add suggestion</span>
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="flex flex-col gap-3 border-b border-[var(--border)] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="text-lg font-bold">All suggestions</h2>
+      {{ search_bar("/suggestions", "#suggestions-table", q, "Search feedback…") }}
+    </div>
+    <div id="suggestions-table">
+      {% include "suggestions/_table.html" %}
+    </div>
+  </section>
+</div>
+{% endblock %}

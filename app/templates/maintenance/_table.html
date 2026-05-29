@@ -1,0 +1,34 @@
+{% from "partials/icons.html" import icon %}
+{% from "partials/macros.html" import empty_state %}
+{% if records %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th>Code</th><th>Name</th><th>Fees</th><th>Rating</th><th class="text-right">Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td><span class="badge badge-brand">{{ r.code }}</span></td>
+        <td class="font-semibold">{{ r.name }}</td>
+        <td class="text-muted">₹{{ r.fees }}</td>
+        <td>
+          <span class="badge {{ 'badge-success' if r.rating >= 7 else '' }}">{{ icon("star", 13) }} {{ "%.1f"|format(r.rating) }}</span>
+        </td>
+        <td class="text-right">
+          <form method="post" action="/maintenance/{{ r.id }}/delete" class="inline"
+                data-confirm="Delete record “{{ r.name }}”?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <button class="btn btn-ghost btn-sm" type="submit" aria-label="Delete {{ r.name }}">{{ icon("trash", 15) }}</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif q %}
+  {{ empty_state("search", "No matches", 'No records match “' ~ q ~ '”.') }}
+{% else %}
+  {{ empty_state("wrench", "No records yet", "Add your first maintenance record using the form on the left.") }}
+{% endif %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block content %}
+<div class="card card-pad fade-up mx-auto max-w-lg text-center">
+  <span class="state-icon mx-auto" style="color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent);">{{ icon("alert", 28) }}</span>
+  <h1 class="mt-4 text-3xl font-extrabold">500</h1>
+  <p class="text-muted mt-1">Something went wrong on our end. Please try again in a moment.</p>
+  <a href="/" class="btn btn-primary mt-6 inline-flex">Back to home {{ icon("arrow-right", 18) }}</a>
+</div>
+{% endblock %}

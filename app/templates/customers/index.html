@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/macros.html" import search_bar, error_alert %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-3 fade-up">
+  <div>
+    <p class="eyebrow">Directory</p>
+    <h1 class="section-title">Customers</h1>
+    <p class="text-muted mt-1">Add, search and manage customer profiles.</p>
+  </div>
+</div>
+
+<div class="mt-6 grid gap-5 lg:grid-cols-[360px_1fr] fade-up-2">
+  {# ---- Add customer ---- #}
+  <section class="card card-pad self-start">
+    <h2 class="text-lg font-bold">Add customer</h2>
+    <div class="mt-4">{{ error_alert(error) }}</div>
+    <form method="post" action="/customers" class="mt-2 flex flex-col gap-4" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <div class="field">
+        <label class="label" for="code">Customer code</label>
+        <input class="input" id="code" name="code" type="number" min="1" required
+               value="{{ form.code if form else '' }}" placeholder="e.g. 1001" />
+      </div>
+      <div class="field">
+        <label class="label" for="name">Full name</label>
+        <input class="input" id="name" name="name" required maxlength="60"
+               value="{{ form.name if form else '' }}" placeholder="e.g. Asha Verma" />
+      </div>
+      <div class="field">
+        <label class="label" for="phone">Phone</label>
+        <input class="input" id="phone" name="phone" required
+               value="{{ form.phone if form else '' }}" placeholder="e.g. 9876543210" />
+      </div>
+      <div class="field">
+        <label class="label" for="start_year">Joining year</label>
+        <input class="input" id="start_year" name="start_year" type="number" min="1950" max="{{ current_year() }}"
+               required value="{{ form.start_year if form else '' }}" placeholder="{{ current_year() }}" />
+      </div>
+      <div class="field">
+        <label class="label" for="address">Address</label>
+        <input class="input" id="address" name="address" required maxlength="200"
+               value="{{ form.address if form else '' }}" placeholder="City or village" />
+      </div>
+      <button class="btn btn-primary" type="submit">
+        <span class="spinner"></span>{{ icon("plus", 16) }}<span class="btn-label">Add customer</span>
+      </button>
+    </form>
+  </section>
+
+  {# ---- List ---- #}
+  <section class="card">
+    <div class="flex flex-col gap-3 border-b border-[var(--border)] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="text-lg font-bold">All customers</h2>
+      {{ search_bar("/customers", "#customers-table", q, "Search name, phone, address…") }}
+    </div>
+    <div id="customers-table">
+      {% include "customers/_table.html" %}
+    </div>
+  </section>
+</div>
+{% endblock %}

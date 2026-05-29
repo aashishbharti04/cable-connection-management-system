@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Questions & discussions
+    url: https://github.com/aashishbharti04/cable-connection-management-system/discussions
+    about: Ask questions and discuss ideas with the community.
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/aashishbharti04/cable-connection-management-system/security/policy
+    about: Please report security issues privately — see our Security Policy.

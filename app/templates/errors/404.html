@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block content %}
+<div class="card card-pad fade-up mx-auto max-w-lg text-center">
+  <span class="state-icon mx-auto">{{ icon("search", 28) }}</span>
+  <h1 class="mt-4 text-3xl font-extrabold">404</h1>
+  <p class="text-muted mt-1">We couldn’t find the page you were looking for.</p>
+  <a href="/" class="btn btn-primary mt-6 inline-flex">Back to home {{ icon("arrow-right", 18) }}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% from "partials/icons.html" import icon %}
+{% from "partials/macros.html" import empty_state %}
+{% if suggestions %}
+<ul class="divide-y divide-[var(--border)]">
+  {% for s in suggestions %}
+  <li class="flex items-start gap-3 px-5 py-4">
+    <span class="badge badge-brand mt-0.5">{{ s.code }}</span>
+    <div class="min-w-0 flex-1">
+      <p class="font-semibold">{{ s.name }}</p>
+      <p class="text-muted mt-0.5 text-sm">{{ s.message }}</p>
+    </div>
+    <form method="post" action="/suggestions/{{ s.id }}/delete" class="inline"
+          data-confirm="Delete this suggestion?">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <button class="btn btn-ghost btn-sm" type="submit" aria-label="Delete suggestion">{{ icon("trash", 15) }}</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% elif q %}
+  {{ empty_state("search", "No matches", 'No suggestions match “' ~ q ~ '”.') }}
+{% else %}
+  {{ empty_state("chat", "No suggestions yet", "Customer feedback you add will appear here.") }}
+{% endif %}

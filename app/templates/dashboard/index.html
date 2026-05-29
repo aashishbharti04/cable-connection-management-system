@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/macros.html" import empty_state %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-3 fade-up">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h1 class="section-title">Dashboard</h1>
+  </div>
+  <a href="/customers" class="btn btn-primary btn-sm">{{ icon("plus", 16) }} Add customer</a>
+</div>
+
+{# ---- KPI cards ---- #}
+<section class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 fade-up-2">
+  {% set cards = [
+    ("users", "Customers", stats.customer_count, ""),
+    ("wrench", "Maintenance records", stats.maintenance_count, ""),
+    ("star", "Avg. rating", stats.average_rating, "/ 10"),
+    ("rupee", "Total fees", stats.total_fees, ""),
+  ] %}
+  {% for ic, label, value, suffix in cards %}
+  <article class="card card-pad stat-card">
+    <div class="flex items-start justify-between">
+      <div>
+        <p class="stat-label">{{ label }}</p>
+        <p class="stat-value mt-1">{{ value }}{% if suffix %}<span class="text-muted text-base font-semibold"> {{ suffix }}</span>{% endif %}</p>
+      </div>
+      <span class="stat-icon">{{ icon(ic, 22) }}</span>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+{# ---- Charts ---- #}
+<section class="mt-6 grid gap-4 lg:grid-cols-2 fade-up-2">
+  <article class="card card-pad">
+    <h2 class="text-lg font-bold">Customers by joining year</h2>
+    <div class="mt-5 flex flex-col gap-3">
+      {% if stats.customers_by_year %}
+        {% for year, count in stats.customers_by_year %}
+        <div class="bar-row">
+          <span class="text-muted text-sm font-medium">{{ year }}</span>
+          <span class="bar-track"><span class="bar-fill" style="width: {{ (count / max_year_count * 100) if max_year_count else 0 }}%"></span></span>
+          <span class="text-right text-sm font-semibold">{{ count }}</span>
+        </div>
+        {% endfor %}
+      {% else %}
+        {{ empty_state("chart", "No customer data yet", "Add customers to see how your base grows over time.") }}
+      {% endif %}
+    </div>
+  </article>
+
+  <article class="card card-pad">
+    <h2 class="text-lg font-bold">Maintenance rating distribution</h2>
+    <div class="mt-5 flex flex-col gap-3">
+      {% if stats.maintenance_count %}
+        {% for label, count in stats.rating_buckets %}
+        <div class="bar-row">
+          <span class="text-muted text-sm font-medium">{{ label }}</span>
+          <span class="bar-track"><span class="bar-fill" style="width: {{ (count / max_bucket_count * 100) if max_bucket_count else 0 }}%"></span></span>
+          <span class="text-right text-sm font-semibold">{{ count }}</span>
+        </div>
+        {% endfor %}
+      {% else %}
+        {{ empty_state("star", "No ratings yet", "Log maintenance records to visualise service quality.") }}
+      {% endif %}
+    </div>
+  </article>
+</section>
+
+{# ---- Recent activity ---- #}
+<section class="mt-6 grid gap-4 lg:grid-cols-2 fade-up-3">
+  <article class="card">
+    <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
+      <h2 class="text-lg font-bold">Recent customers</h2>
+      <a href="/customers" class="text-muted text-sm hover:text-app">View all</a>
+    </div>
+    {% if stats.recent_customers %}
+    <ul>
+      {% for c in stats.recent_customers %}
+      <li class="flex items-center justify-between border-b border-[var(--border)] px-6 py-3 last:border-0">
+        <div>
+          <p class="font-semibold">{{ c.name }}</p>
+          <p class="text-muted text-xs">Code {{ c.code }} · joined {{ c.start_year }}</p>
+        </div>
+        <span class="badge">{{ c.address }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {{ empty_state("users", "No customers yet", "Customers you add will appear here.") }}
+    {% endif %}
+  </article>
+
+  <article class="card">
+    <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
+      <h2 class="text-lg font-bold">Recent suggestions</h2>
+      <a href="/suggestions" class="text-muted text-sm hover:text-app">View all</a>
+    </div>
+    {% if stats.recent_suggestions %}
+    <ul>
+      {% for s in stats.recent_suggestions %}
+      <li class="border-b border-[var(--border)] px-6 py-3 last:border-0">
+        <p class="font-semibold">{{ s.name }}</p>
+        <p class="text-muted text-sm">{{ s.message }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {{ empty_state("chat", "No suggestions yet", "Customer feedback will show up here.") }}
+    {% endif %}
+  </article>
+</section>
+{% endblock %}

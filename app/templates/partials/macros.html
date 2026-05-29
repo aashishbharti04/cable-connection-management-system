@@ -1,0 +1,34 @@
+{% from "partials/icons.html" import icon %}
+
+{# Empty state shown when a collection has no rows. #}
+{% macro empty_state(icon_name, title, text) %}
+<div class="state">
+  <span class="state-icon">{{ icon(icon_name, 28) }}</span>
+  <h3>{{ title }}</h3>
+  <p>{{ text }}</p>
+</div>
+{% endmacro %}
+
+{# Live-search input wired to HTMX; degrades to a normal GET form without JS. #}
+{% macro search_bar(action, target, query, placeholder) %}
+<form method="get" action="{{ action }}" role="search"
+      hx-get="{{ action }}" hx-target="{{ target }}" hx-swap="innerHTML"
+      hx-trigger="input changed delay:300ms, search" hx-indicator="#list-indicator"
+      class="relative w-full sm:max-w-xs">
+  <span class="text-muted pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">{{ icon("search", 18) }}</span>
+  <input class="input pl-10" type="search" name="q" value="{{ query }}"
+         placeholder="{{ placeholder }}" aria-label="{{ placeholder }}" autocomplete="off" />
+  <span id="list-indicator" class="htmx-indicator text-muted absolute right-3 top-1/2 -translate-y-1/2">
+    <span class="spinner"></span>
+  </span>
+</form>
+{% endmacro %}
+
+{# Inline error alert used on form pages. #}
+{% macro error_alert(message) %}
+{% if message %}
+<div class="alert alert-error" role="alert">
+  {{ icon("alert", 18) }}<span>{{ message }}</span>
+</div>
+{% endif %}
+{% endmacro %}

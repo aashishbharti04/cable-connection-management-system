@@ -1,0 +1,55 @@
+{% from "partials/icons.html" import icon %}
+{% set path = request.url.path %}
+<header class="navbar">
+  <nav class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8" aria-label="Primary">
+    <a href="{{ '/dashboard' if current_user else '/' }}" class="flex items-center gap-2.5">
+      <span class="brand-mark">{{ icon("bolt", 20) }}</span>
+      <span class="text-[15px] font-extrabold tracking-tight">{{ app_name }}</span>
+    </a>
+
+    {% if current_user %}
+    <div class="ml-4 hidden items-center gap-1 md:flex">
+      <a href="/dashboard" class="nav-link {{ 'active' if path == '/dashboard' }}">Dashboard</a>
+      <a href="/customers" class="nav-link {{ 'active' if path.startswith('/customers') }}">Customers</a>
+      <a href="/maintenance" class="nav-link {{ 'active' if path.startswith('/maintenance') }}">Maintenance</a>
+      <a href="/suggestions" class="nav-link {{ 'active' if path.startswith('/suggestions') }}">Suggestions</a>
+    </div>
+    {% endif %}
+
+    <div class="ml-auto flex items-center gap-2">
+      <button type="button" class="icon-btn" data-theme-toggle onclick="toggleTheme()"
+              aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="hidden dark:inline">{{ icon("sun", 18) }}</span>
+        <span class="inline dark:hidden">{{ icon("moon", 18) }}</span>
+      </button>
+
+      {% if current_user %}
+        <span class="badge hidden sm:inline-flex">{{ icon("users", 14) }} {{ current_user }}</span>
+        <form method="post" action="/logout" class="hidden sm:block">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <button class="btn btn-ghost btn-sm" type="submit">{{ icon("logout", 16) }} <span class="btn-label">Sign out</span></button>
+        </form>
+        <button type="button" class="icon-btn md:hidden" data-mobile-trigger aria-expanded="false"
+                aria-controls="mobile-nav" onclick="toggleMobileNav()" aria-label="Open menu">{{ icon("menu", 18) }}</button>
+      {% else %}
+        {% if path != '/login' %}<a href="/login" class="btn btn-ghost btn-sm">Sign in</a>{% endif %}
+        {% if path != '/register' %}<a href="/register" class="btn btn-primary btn-sm">Get started</a>{% endif %}
+      {% endif %}
+    </div>
+  </nav>
+
+  {% if current_user %}
+  <div id="mobile-nav" class="border-t border-[var(--border)] px-4 py-2 md:hidden [&:not([data-open])]:hidden">
+    <div class="flex flex-col gap-1">
+      <a href="/dashboard" class="nav-link {{ 'active' if path == '/dashboard' }}">Dashboard</a>
+      <a href="/customers" class="nav-link {{ 'active' if path.startswith('/customers') }}">Customers</a>
+      <a href="/maintenance" class="nav-link {{ 'active' if path.startswith('/maintenance') }}">Maintenance</a>
+      <a href="/suggestions" class="nav-link {{ 'active' if path.startswith('/suggestions') }}">Suggestions</a>
+      <form method="post" action="/logout" class="mt-1">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <button class="btn btn-ghost btn-sm w-full" type="submit">{{ icon("logout", 16) }} Sign out</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+</header>

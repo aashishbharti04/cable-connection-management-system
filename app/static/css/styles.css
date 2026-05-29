@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Cable Connection Management System — design system
+   Tailwind (via CDN) handles layout utilities; this file owns the design
+   tokens, theming (light/dark), component styles, skeletons and animations.
+   ========================================================================== */
+
+:root {
+  --bg: #f6f7fb;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --brand: #4f46e5;
+  --brand-strong: #4338ca;
+  --brand-contrast: #ffffff;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --info: #2563eb;
+  --ring: rgba(99, 102, 241, 0.45);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 20px 45px -15px rgba(16, 24, 40, 0.25);
+  --radius: 14px;
+}
+
+html.dark {
+  --bg: #0b1020;
+  --bg-elevated: #11172a;
+  --surface: #141c33;
+  --surface-2: #1b2440;
+  --border: #2a3457;
+  --text: #e8ecf6;
+  --text-muted: #9aa6c4;
+  --brand: #818cf8;
+  --brand-strong: #6366f1;
+  --brand-contrast: #0b1020;
+  --ring: rgba(129, 140, 248, 0.5);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+body { display: flex; flex-direction: column; }
+
+.bg-app { background: radial-gradient(1200px 600px at 100% -10%, color-mix(in srgb, var(--brand) 10%, transparent), transparent), var(--bg); }
+.text-app { color: var(--text); }
+.text-muted { color: var(--text-muted); }
+
+a { color: inherit; }
+
+/* --- Accessibility ------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 100;
+  background: var(--brand);
+  color: var(--brand-contrast);
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 10px 0;
+  font-weight: 600;
+}
+.skip-link:focus { left: 0; }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* --- Layout helpers ------------------------------------------------------ */
+.container-narrow { width: 100%; max-width: 28rem; margin-inline: auto; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-pad { padding: 1.5rem; }
+
+.section-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.eyebrow { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand); }
+
+/* --- Buttons ------------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-weight: 600; font-size: 0.925rem; line-height: 1;
+  padding: 0.7rem 1.1rem; border-radius: 12px; border: 1px solid transparent;
+  cursor: pointer; transition: transform 0.06s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap; text-decoration: none;
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled], .btn.is-loading { opacity: 0.65; pointer-events: none; }
+.btn-primary { background: var(--brand); color: var(--brand-contrast); box-shadow: var(--shadow); }
+.btn-primary:hover { background: var(--brand-strong); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { filter: brightness(0.95); }
+.btn-sm { padding: 0.45rem 0.7rem; font-size: 0.825rem; border-radius: 10px; }
+.btn .spinner { display: none; }
+.btn.is-loading .spinner { display: inline-block; }
+.btn.is-loading .btn-label { opacity: 0.7; }
+
+.spinner {
+  width: 1rem; height: 1rem; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --- Forms --------------------------------------------------------------- */
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.hint { font-size: 0.78rem; color: var(--text-muted); }
+.input, .textarea {
+  width: 100%; background: var(--bg-elevated); color: var(--text);
+  border: 1px solid var(--border); border-radius: 11px;
+  padding: 0.65rem 0.85rem; font-size: 0.95rem; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input::placeholder, .textarea::placeholder { color: var(--text-muted); }
+.input:focus, .textarea:focus { border-color: var(--brand); }
+.textarea { resize: vertical; min-height: 96px; }
+
+/* --- Badges & pills ------------------------------------------------------ */
+.badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px;
+  background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border);
+}
+.badge-brand { background: color-mix(in srgb, var(--brand) 15%, transparent); color: var(--brand); border-color: transparent; }
+.badge-success { background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); border-color: transparent; }
+
+/* --- Navbar -------------------------------------------------------------- */
+.navbar {
+  position: sticky; top: 0; z-index: 40;
+  backdrop-filter: saturate(140%) blur(10px);
+  background: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.nav-link {
+  padding: 0.5rem 0.8rem; border-radius: 10px; font-weight: 500; color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-link:hover { background: var(--surface-2); color: var(--text); }
+.nav-link.active { color: var(--text); background: var(--surface-2); }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand), #8b5cf6);
+  display: grid; place-items: center; color: #fff; box-shadow: var(--shadow);
+}
+.icon-btn {
+  display: inline-grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 11px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); cursor: pointer; transition: background 0.15s ease;
+}
+.icon-btn:hover { background: var(--surface-2); }
+
+/* --- Tables -------------------------------------------------------------- */
+.table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.table thead th {
+  text-align: left; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-muted); font-weight: 700; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+}
+.table tbody td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.table tbody tr { transition: background 0.12s ease; }
+.table tbody tr:hover { background: var(--surface-2); }
+.table tbody tr:last-child td { border-bottom: 0; }
+
+/* --- Stat cards ---------------------------------------------------------- */
+.stat-card { position: relative; overflow: hidden; }
+.stat-value { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+.stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+.stat-icon {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand);
+}
+
+/* --- Simple bar chart ---------------------------------------------------- */
+.bar-row { display: grid; grid-template-columns: 4.5rem 1fr 2.5rem; align-items: center; gap: 0.75rem; }
+.bar-track { display: block; background: var(--surface-2); border-radius: 999px; height: 12px; overflow: hidden; }
+.bar-fill { display: block; min-width: 6px; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), #8b5cf6); transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* --- Flash / toasts ------------------------------------------------------ */
+#flash-region { position: fixed; top: 1rem; right: 1rem; z-index: 60; display: flex; flex-direction: column; gap: 0.6rem; max-width: min(92vw, 24rem); }
+.toast {
+  display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.85rem 1rem; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  animation: toast-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--danger); }
+.toast.info { border-left: 4px solid var(--info); }
+.toast-close { margin-left: auto; background: transparent; border: 0; color: var(--text-muted); cursor: pointer; font-size: 1.1rem; line-height: 1; }
+@keyframes toast-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+
+/* --- Inline alerts ------------------------------------------------------- */
+.alert { display: flex; gap: 0.6rem; padding: 0.8rem 1rem; border-radius: 12px; font-size: 0.9rem; }
+.alert-error { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+
+/* --- Empty & error states ----------------------------------------------- */
+.state {
+  text-align: center; padding: 3rem 1.5rem; display: flex; flex-direction: column;
+  align-items: center; gap: 0.75rem;
+}
+.state-icon {
+  width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+  background: var(--surface-2); color: var(--text-muted);
+}
+.state h3 { font-size: 1.1rem; font-weight: 700; }
+.state p { color: var(--text-muted); max-width: 28rem; }
+
+/* --- Skeleton loaders ---------------------------------------------------- */
+.skeleton { position: relative; overflow: hidden; background: var(--surface-2); border-radius: 8px; }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 8%, transparent), transparent);
+  transform: translateX(-100%); animation: shimmer 1.3s infinite;
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton-line { height: 0.85rem; }
+.htmx-indicator { opacity: 0; transition: opacity 0.2s ease; }
+.htmx-request .htmx-indicator { opacity: 1; }
+.htmx-request.htmx-indicator { opacity: 1; }
+
+/* --- Entrance animations ------------------------------------------------- */
+.fade-up { animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-up-2 { animation: fade-up 0.4s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-up-3 { animation: fade-up 0.4s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- Hero ---------------------------------------------------------------- */
+.hero-gradient { background:
+  radial-gradient(900px 400px at 10% -20%, color-mix(in srgb, var(--brand) 22%, transparent), transparent),
+  radial-gradient(700px 400px at 110% 10%, color-mix(in srgb, #8b5cf6 18%, transparent), transparent); }
+.gradient-text { background: linear-gradient(120deg, var(--brand), #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* --- Footer -------------------------------------------------------------- */
+.site-footer { border-top: 1px solid var(--border); background: var(--bg-elevated); margin-top: 2rem; }
+.social-link {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 11px;
+  border: 1px solid var(--border); color: var(--text-muted); transition: all 0.15s ease;
+}
+.social-link:hover { color: var(--brand); border-color: var(--brand); transform: translateY(-2px); }

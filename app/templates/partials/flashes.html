@@ -1,0 +1,12 @@
+{% from "partials/icons.html" import icon %}
+{% for flash in flashes %}
+<div class="toast {{ flash.category }}" role="status">
+  <span class="mt-0.5">
+    {%- if flash.category == 'error' -%}{{ icon('alert', 18) }}
+    {%- elif flash.category == 'info' -%}{{ icon('bolt', 18) }}
+    {%- else -%}{{ icon('check', 18) }}{%- endif -%}
+  </span>
+  <span class="text-sm">{{ flash.message }}</span>
+  <button class="toast-close" type="button" aria-label="Dismiss">&times;</button>
+</div>
+{% endfor %}

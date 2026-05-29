@@ -1,0 +1,35 @@
+{% from "partials/icons.html" import icon %}
+{% from "partials/macros.html" import empty_state %}
+{% if customers %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Code</th><th>Name</th><th>Phone</th><th>Year</th><th>Address</th><th class="text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in customers %}
+      <tr>
+        <td><span class="badge badge-brand">{{ c.code }}</span></td>
+        <td class="font-semibold">{{ c.name }}</td>
+        <td class="text-muted">{{ c.phone }}</td>
+        <td class="text-muted">{{ c.start_year }}</td>
+        <td class="text-muted">{{ c.address }}</td>
+        <td class="text-right">
+          <form method="post" action="/customers/{{ c.id }}/delete" class="inline"
+                data-confirm="Delete customer “{{ c.name }}”?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <button class="btn btn-ghost btn-sm" type="submit" aria-label="Delete {{ c.name }}">{{ icon("trash", 15) }}</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif q %}
+  {{ empty_state("search", "No matches", 'No customers match “' ~ q ~ '”. Try a different search.') }}
+{% else %}
+  {{ empty_state("users", "No customers yet", "Add your first customer using the form on the left.") }}
+{% endif %}

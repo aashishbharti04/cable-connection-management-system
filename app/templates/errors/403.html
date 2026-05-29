@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block content %}
+<div class="card card-pad fade-up mx-auto max-w-lg text-center">
+  <span class="state-icon mx-auto">{{ icon("shield", 28) }}</span>
+  <h1 class="mt-4 text-3xl font-extrabold">403</h1>
+  <p class="text-muted mt-1">{{ detail or "You don’t have permission to do that, or your session expired." }}</p>
+  <a href="/login" class="btn btn-primary mt-6 inline-flex">Sign in {{ icon("arrow-right", 18) }}</a>
+</div>
+{% endblock %}

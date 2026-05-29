@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    image: cable-connection-management-system:latest
+    ports:
+      - "8000:8000"
+    environment:
+      # Override these for production. SECRET_KEY must be set.
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DEBUG: ${DEBUG:-false}
+      # Persist the SQLite database on the mounted volume.
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/cable.db}
+    volumes:
+      - cable-data:/data
+    restart: unless-stopped
+
+volumes:
+  cable-data:
